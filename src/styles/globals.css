@@ -1,0 +1,12 @@
+
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f172a;
+  color: #fff;
+}

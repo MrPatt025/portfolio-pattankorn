@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mr. Pattanakorn's Portfolio
+
+A professional, bilingual (English/Thai), 3D interactive, and production-ready developer portfolio website built with Next.js, TypeScript, TailwindCSS, ShadCN/UI, React Three Fiber, Drei, and Framer Motion.
+
+## Features
+
+- 3D interactive hero section (React Three Fiber, Drei, GLSL shaders)
+- Bilingual (English/Thai) with persistent language toggle
+- Modern glassmorphism, neon gradients, and dark mode first
+- Fully responsive, accessible, and SEO optimized
+- Animated UI (Framer Motion), micro-interactions, and page transitions
+- Projects showcase with 3D preview, filter/search, and detailed info
+- Contact form with validation and animated interactions
+- Progressive enhancement for low-end devices (2D fallback)
+- WCAG 2.1 AA accessibility, keyboard navigation, and screen reader support
+
+## Tech Stack
+
+- Next.js (App Router, TypeScript)
+- TailwindCSS + ShadCN/UI
+- React Three Fiber + Drei
+- Framer Motion
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### 4. Deploy
 
-To learn more about Next.js, take a look at the following resources:
+- Vercel (recommended): [https://vercel.com/import](https://vercel.com/import)
+- GitHub Pages: See Next.js docs for static export
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Assets
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Place 3D models in `/public/models`
+- Place images in `/public/images`
+- Place custom shaders in `/src/shaders`
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
