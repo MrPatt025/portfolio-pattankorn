@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useLanguage } from "../lib/LanguageContext";
 import { useTheme } from "next-themes";
 import { Button } from "./ui/button";
 import { Bars3Icon, XMarkIcon, SunIcon, MoonIcon, LanguageIcon } from "@heroicons/react/24/outline";
@@ -16,21 +17,14 @@ const NAV_LINKS: { en: string; th: string; href: string }[] = [
 
 
 
+
 export default function Navbar() {
-  // const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [lang, setLang] = useState("en");
+  const { lang, setLang } = useLanguage();
   const { theme, setTheme, systemTheme } = useTheme();
 
-  useEffect(() => {
-    const storedLang = typeof window !== "undefined" && localStorage.getItem("lang");
-    if (storedLang) setLang(storedLang);
-  }, []);
-
   const handleLangToggle = () => {
-    const nextLang = lang === "en" ? "th" : "en";
-    setLang(nextLang);
-    if (typeof window !== "undefined") localStorage.setItem("lang", nextLang);
+    setLang(lang === "en" ? "th" : "en");
   };
 
   const handleThemeToggle = () => {
