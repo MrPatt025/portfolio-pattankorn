@@ -1,0 +1,23 @@
+[
+  {
+    "title": "World-Class Portfolio Website",
+    "description": "A professional, accessible, and interactive portfolio built with Next.js, TypeScript, TailwindCSS, ShadCN/UI, React Three Fiber, Framer Motion, and next-i18next.",
+    "image": "/projects/portfolio-cover.png",
+    "url": "https://yourdomain.com/",
+    "tags": ["Next.js", "TypeScript", "3D", "i18n", "Accessibility", "R3F", "Framer Motion"]
+  },
+  {
+    "title": "Open Source Contribution",
+    "description": "Contributed to open source projects, improving accessibility and developer experience for the React ecosystem.",
+    "image": "/projects/oss.png",
+    "url": "https://github.com/MrPatt025",
+    "tags": ["Open Source", "React", "Accessibility"]
+  },
+  {
+    "title": "3D Interactive Demo",
+    "description": "A real-time 3D scene using React Three Fiber and Drei, with lazy loading and accessibility fallback.",
+    "image": "/projects/3d-demo.png",
+    "url": "https://yourdomain.com/3d-demo",
+    "tags": ["React Three Fiber", "3D", "Accessibility"]
+  }
+]

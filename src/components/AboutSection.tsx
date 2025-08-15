@@ -16,6 +16,7 @@ export default function AboutSection({ lang = "en" }: { lang?: "en" | "th" }) {
   return (
     <section
       id="about"
+      role="region"
       className="rounded-2xl bg-white/10 dark:bg-black/30 backdrop-blur-lg shadow-xl p-8 md:p-12 flex flex-col gap-4 items-center glassmorphism border border-white/20"
       aria-labelledby="about-heading"
       tabIndex={0}

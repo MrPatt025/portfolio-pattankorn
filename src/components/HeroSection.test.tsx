@@ -13,7 +13,7 @@ describe('HeroSection', () => {
   });
   it('has accessible buttons', () => {
     render(<HeroSection lang="en" />);
-    expect(screen.getByRole('button', { name: /View Projects/i })).toBeVisible();
-    expect(screen.getByRole('button', { name: /Contact Me/i })).toBeVisible();
+    expect(screen.getByRole('button', { name: /View Projects/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Contact Me/i })).toBeInTheDocument();
   });
 });

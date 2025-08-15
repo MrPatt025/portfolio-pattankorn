@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
@@ -32,17 +34,36 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}
 
+import { motion } from "framer-motion";
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, ...props }, ref) => {
+    const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      return (
+        <button
+          className={cn(buttonVariants({ variant, size, className }), "neumorph")}
+          ref={ref}
+          {...props}
+        />
+      );
+    }
+    // Only pass safe props to motion.button to avoid type errors
+    // Remove all animation/drag/transition event props
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { onDrag, onDragEnd, onDragEnter, onDragExit, onDragLeave, onDragOver, onDragStart, onDrop, onAnimationStart, onAnimationEnd, onTransitionEnd, ...safeProps } = props;
     return (
-      <button
-        className={cn(buttonVariants({ variant, size, className }))}
+      <motion.button
+        className={cn(buttonVariants({ variant, size, className }), "neumorph")}
         ref={ref}
-        {...props}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        {...safeProps}
       />
-    )
+    );
   }
-)
-Button.displayName = "Button"
+);
+Button.displayName = "Button";
 
-export { Button, buttonVariants }
+export { Button, buttonVariants };

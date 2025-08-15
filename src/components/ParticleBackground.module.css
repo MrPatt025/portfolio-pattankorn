@@ -1,0 +1,11 @@
+.particleBg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  mix-blend-mode: lighten;
+  transition: opacity 0.5s;
+}

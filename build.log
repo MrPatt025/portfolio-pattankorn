@@ -1,0 +1,42 @@
+﻿
+> portfolio@0.1.0 build
+> next build
+
+   Γû▓ Next.js 15.4.6
+   - Experiments (use with caution):
+     Γ£ô optimizeCss
+
+   Creating an optimized production build ...
+   Disabled SWC as replacement for Babel because of custom Babel configuration "babel.config.js" https://nextjs.org/docs/messages/swc-disabled
+   `compiler` options in `next.config.js` will be ignored while using Babel https://nextjs.org/docs/messages/ignored-compiler-options
+   Using external babel configuration from C:\Users\PATTANAKORN\portfolio\babel.config.js
+ Γ£ô Compiled successfully in 6.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ Γ£ô Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                   Size  First Load JS
+Γöî Γùï /                                      46.9 kB         353 kB
+Γöö Γùï /_not-found                              131 B         306 kB
++ First Load JS shared by all               306 kB
+  Γö£ chunks/4bd1b696-e1ee501b1f3528ba.js    54.1 kB
+  Γö£ chunks/624-c35d722c6ffc0c59.js           66 kB
+  Γö£ chunks/ed9f2dc4-6ab3b202c018710d.js     183 kB
+  Γöö other shared chunks (total)             2.3 kB
+
+Route (pages)                                 Size  First Load JS
+ΓöÇ   /_app                                      0 B         118 kB
++ First Load JS shared by all               121 kB
+  Γö£ chunks/framework-236d201889920704.js   57.6 kB
+  Γö£ chunks/main-8168a8984f482855.js        41.4 kB
+  Γö£ chunks/pages/_app-41cef59cb2e6e8cf.js  16.9 kB
+  Γöö other shared chunks (total)            5.47 kB
+
+Γùï  (Static)  prerendered as static content
+

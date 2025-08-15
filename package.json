@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest --passWithNoTests"
+    "test": "jest --passWithNoTests",
+    "analyze": "cross-env ANALYZE=true next build",
+    "test:e2e": "playwright test",
+    "playwright:install": "playwright install --with-deps"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.7",
     "@heroicons/react": "^2.2.0",
-    "@react-three/drei": "^10.6.1",
     "@react-three/fiber": "^9.3.0",
     "class-variance-authority": "^0.7.1",
     "framer-motion": "^12.23.12",
@@ -32,6 +34,9 @@
     "@babel/preset-react": "^7.27.1",
     "@babel/preset-typescript": "^7.27.1",
     "@eslint/eslintrc": "^3",
+    "@lhci/cli": "^0.15.1",
+    "@next/bundle-analyzer": "^13.1.1",
+    "@playwright/test": "^1.40.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.6.4",
     "@testing-library/react": "^16.3.0",
@@ -40,16 +45,24 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.179.0",
     "axe-core": "^4.10.3",
     "babel-jest": "^30.0.5",
+    "critters": "^0.0.23",
+    "cross-env": "^7.0.3",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
     "i18next": "^25.3.4",
+    "identity-obj-proxy": "^3.0.0",
     "jest": "^30.0.5",
+    "jest-axe": "^10.0.0",
+    "jest-dom": "^4.0.0",
     "jest-environment-jsdom": "^30.0.5",
     "next-i18next": "^15.4.2",
+    "playwright": "^1.40.0",
     "react-i18next": "^15.6.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "whatwg-fetch": "^3.6.20"
   }
 }

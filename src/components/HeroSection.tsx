@@ -1,12 +1,12 @@
 "use client";
 import React from "react";
 
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Float, Html, useProgress, useGLTF } from "@react-three/drei";
 import { Suspense, useState, useEffect } from "react";
-import type { JSX } from "react";
 import { motion } from "framer-motion";
 import { Button } from "../components/ui/button";
+import dynamic from 'next/dynamic';
+
+const R3FHeroFull = dynamic(() => import('./R3FHeroFull'), { ssr: false, loading: () => null });
 
 const HERO_TEXT = {
   en: {
@@ -24,63 +24,87 @@ const HERO_TEXT = {
 };
 
 
-// Professional 3D Model Loader with fallback
-function ComputerModel(props: JSX.IntrinsicElements["group"]) {
-  // Use a real GLTF model if available, fallback to placeholder if not
-  let model: JSX.Element | null = null;
-  try {
-    // Try to load GLTF model from /public/models/computer.glb
-    // You can replace this path with your own model
-    const gltf = useGLTF("/models/computer.glb", true);
-    model = <primitive object={gltf.scene} {...props} />;
-  } catch {
-    // Fallback to placeholder geometry
-    model = (
-      <Float speed={2} rotationIntensity={1.2} floatIntensity={1.5}>
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={[1.5, 1, 0.2]} />
-          <meshStandardMaterial color="#00F5FF" metalness={0.7} roughness={0.2} />
-        </mesh>
-        <mesh position={[0, -0.7, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.7, 0.7, 0.1, 32]} />
-          <meshStandardMaterial color="#FFD700" metalness={0.8} roughness={0.3} />
-        </mesh>
-      </Float>
-    );
-  }
-  return <group {...props}>{model}</group>;
-}
-
-
 function Loader() {
-  const { progress } = useProgress();
   return (
-    <Html center role="status" aria-live="polite">
-      <div className="flex flex-col items-center justify-center p-4 bg-black/60 rounded-xl shadow-lg">
-        <svg className="animate-spin mb-2" width="32" height="32" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="#00F5FF" strokeWidth="4" opacity="0.2" />
-          <path d="M22 12a10 10 0 0 1-10 10" stroke="#00F5FF" strokeWidth="4" strokeLinecap="round" />
-        </svg>
-        <span className="text-white text-sm font-mono">{progress.toFixed(0)}% Loading 3D...</span>
-      </div>
-    </Html>
+    <div className="flex flex-col items-center justify-center p-4 bg-black/60 rounded-xl shadow-lg">
+      <svg className="animate-spin mb-2" width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="#00F5FF" strokeWidth="4" opacity="0.2" />
+        <path d="M22 12a10 10 0 0 1-10 10" stroke="#00F5FF" strokeWidth="4" strokeLinecap="round" />
+      </svg>
+      <span className="text-white text-sm font-mono">Loading 3D...</span>
+    </div>
   );
 }
 
 export default function HeroSection({ lang = "en" }: { lang?: "en" | "th" }) {
   const [webgl, setWebgl] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const parallaxRef = React.useRef<HTMLDivElement | null>(null);
+  const rafRef = React.useRef<number | null>(null);
+  const pointerRef = React.useRef({ x: 0, y: 0 });
+
   useEffect(() => {
     // Check for WebGL support
     try {
       const canvas = document.createElement("canvas");
       setWebgl(!!(
-        window.WebGLRenderingContext &&
+        (window as unknown as { WebGLRenderingContext?: unknown }).WebGLRenderingContext &&
         (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
       ));
     } catch {
       setWebgl(false);
     }
+    const prm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduceMotion(!!(prm && prm.matches));
+    const onChange = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    if (prm && typeof prm.addEventListener === 'function') { prm.addEventListener('change', onChange); }
+    return () => {
+      if (prm && typeof prm.removeEventListener === 'function') { prm.removeEventListener('change', onChange); }
+    };
   }, []);
+
+  // Parallax pointer handling
+  useEffect(() => {
+    if (reduceMotion) { return; }
+    const parallaxEl = parallaxRef.current;
+    if (!parallaxEl) { return; }
+
+    let mounted = true;
+
+    const handleMove = (ev: PointerEvent) => {
+      const rect = parallaxEl.getBoundingClientRect();
+      const x = (ev.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const y = (ev.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      pointerRef.current.x = Math.max(-1, Math.min(1, x));
+      pointerRef.current.y = Math.max(-1, Math.min(1, y));
+    };
+
+    const animate = () => {
+      if (!mounted) { return; }
+      const layers = parallaxEl.querySelectorAll('.layer');
+      const px = pointerRef.current.x;
+      const py = pointerRef.current.y;
+      layers.forEach((el, i) => {
+        const depth = (i + 1) / (layers.length + 1); // 0..1
+        const tx = px * 12 * depth; // translate X
+        const ty = py * 8 * depth;  // translate Y
+        (el as HTMLElement).style.transform = `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0) scale(${1 - depth * 0.02})`;
+      });
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    parallaxEl.addEventListener('pointermove', handleMove);
+    parallaxEl.addEventListener('pointerleave', () => {
+      pointerRef.current.x = 0; pointerRef.current.y = 0;
+    });
+    rafRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      mounted = false;
+      parallaxEl.removeEventListener('pointermove', handleMove);
+      if (rafRef.current) { cancelAnimationFrame(rafRef.current); }
+    };
+  }, [reduceMotion]);
 
   return (
     <section
@@ -88,21 +112,19 @@ export default function HeroSection({ lang = "en" }: { lang?: "en" | "th" }) {
       aria-label="Hero section with interactive 3D model"
     >
       <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+        {/* Parallax layers for depth */}
+        <div className="hero-parallax" aria-hidden="true" ref={parallaxRef}>
+          <div className="layer back layer-back" />
+          <div className="layer mid layer-mid" />
+          <div className="layer lead layer-lead" />
+        </div>
+        <div className="hero-grain" aria-hidden="true" />
         {webgl ? (
-          <Canvas
-            shadows
-            camera={{ position: [0, 1.5, 4], fov: 50 }}
-            dpr={[1, 2]}
-            gl={{ preserveDrawingBuffer: true, antialias: true }}
-            style={{ width: "100%", height: "100%" }}
-          >
-            <ambientLight intensity={0.7} />
-            <directionalLight position={[2, 5, 5]} intensity={1.2} castShadow />
-            <Suspense fallback={<Loader />}> 
-              <ComputerModel />
+          <div className="w-full h-full">
+            <Suspense fallback={<Loader />}>
+              <R3FHeroFull reduceMotion={reduceMotion} />
             </Suspense>
-            <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={1.2} />
-          </Canvas>
+          </div>
         ) : (
           <div className="flex items-center justify-center h-full w-full bg-gradient-to-br from-[#00F5FF]/20 to-[#FF3CAC]/20">
             <svg width="120" height="120" viewBox="0 0 24 24" fill="none" className="text-cyan-400" aria-label="3D model fallback">
@@ -141,6 +163,7 @@ export default function HeroSection({ lang = "en" }: { lang?: "en" | "th" }) {
             onClick={() => {
               document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
             }}
+            aria-label={HERO_TEXT[lang].cta1}
           >
             {HERO_TEXT[lang].cta1}
           </Button>
@@ -151,6 +174,7 @@ export default function HeroSection({ lang = "en" }: { lang?: "en" | "th" }) {
             onClick={() => {
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
             }}
+            aria-label={HERO_TEXT[lang].cta2}
           >
             {HERO_TEXT[lang].cta2}
           </Button>

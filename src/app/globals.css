@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Color tokens */
+  --bg: 255 255 255; /* RGB */
+  --fg: 17 24 39;
+  --muted: 99 102 241;
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.12);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Accent gradient */
+  --accent-1: 0 197 255; /* cyan */
+  --accent-2: 255 61 163; /* pink */
+  --accent-3: 255 215 0;  /* gold */
+
+  /* Motion & layout */
+  --transition-fast: 160ms;
+  --transition-medium: 320ms;
+  --max-content-width: 1200px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: 6 8 12;
+    --fg: 237 242 247;
+    --muted: 125 95 255;
+    --glass: rgba(10,12,16,0.38);
+    --glass-strong: rgba(255,255,255,0.04);
   }
 }
 
+/* Fluid typography */
+html {
+  font-size: clamp(14px, 1.2vw + 12px, 18px);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  margin: 0;
+  transition: background-color var(--transition-medium) ease, color var(--transition-medium) ease;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-medium: 0ms;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus visible for keyboard users */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid rgba(var(--accent-1), 0.95);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-to-content {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transform: translateY(-120%);
+  transition: transform var(--transition-fast) ease;
+  z-index: 9999;
+}
+.skip-to-content:focus,
+.skip-to-content:active {
+  transform: translateY(0);
+}
+
+/* Glassmorphism helper */
+.glass {
+  background: linear-gradient(180deg, rgba(var(--bg), 0.6), rgba(var(--bg), 0.4));
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+  border-radius: 12px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accent gradient utility */
+.accent-gradient {
+  background-image: linear-gradient(90deg, rgba(var(--accent-1), 1) 0%, rgba(var(--accent-2), 1) 55%, rgba(var(--accent-3), 1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Noise overlay variable, class added to body when enabled */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/noise.png'); /* lightweight 1x1 PNG tiled or dataURI */
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  z-index: 800;
+}
+
+/* Smooth theme toggle transitions */
+.theme-transition {
+  transition: background-color var(--transition-medium) ease, color var(--transition-medium) ease;
+}
+
+/* Utility for cinematic grain */
+.cinematic-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6vh;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Ensure images are responsive by default */
+img, picture, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Container */
+.container-lg {
+  max-width: var(--max-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Micro-interaction helpers */
+.btn-glow {
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+.btn-glow:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 30px rgba(var(--accent-1), 0.12);
+}
+
+/* Utility to fade out heavy backgrounds on small devices */
+@media (max-width: 640px) {
+  .particleBg { opacity: 0.35 !important; }
+}
+
+/* Hero-specific parallax layers */
+.hero-parallax {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-parallax .layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.hero-parallax .layer.lead {
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, rgba(var(--accent-1),0.05), transparent 30%);
+  filter: blur(40px);
+  opacity: 0.9;
+}
+.hero-parallax .layer.mid {
+  width: 90%;
+  height: 90%;
+  background: radial-gradient(ellipse at center, rgba(var(--accent-2),0.04), transparent 30%);
+  filter: blur(28px);
+  opacity: 0.7;
+}
+.hero-parallax .layer.back {
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(var(--accent-3),0.03), transparent 30%);
+  filter: blur(18px);
+  opacity: 0.5;
+}
+
+/* Per-layer transforms moved from inline styles to classes to satisfy lint rules */
+.layer-back { transform: translate(-50%, -60%) scale(1.1); }
+.layer-mid { transform: translate(-50%, -50%) scale(1); }
+.layer-lead { transform: translate(-50%, -40%) scale(0.9); }
+
+/* Cinematic grain overlay for subtle texture */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/noise.png');
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+
+/* Reduce heavy motion for users */
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax .layer,
+  .hero-grain {
+    display: none;
+  }
 }
